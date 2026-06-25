@@ -1,0 +1,75 @@
+name: Fusionverse CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  buildAndroid:
+    name: Build Android Target
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v3
+        with:
+          lfs: true
+
+      - name: Cache Library
+        uses: actions/cache@v3
+        with:
+          path: Library
+          key: Library-Android
+          restore-keys: |
+            Library-
+
+      - name: Build Android AAB
+        uses: game-ci/unity-builder@v2
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          targetPlatform: Android
+          buildName: Fusionverse
+          buildMethod: UnityEditor.BuildPlayerWindow.DefaultBuildMethods.BuildPlayer
+
+      - name: Upload Android Artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: Fusionverse-Android
+          path: build/Android
+
+  buildiOS:
+    name: Build iOS Target
+    runs-on: macos-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v3
+        with:
+          lfs: true
+
+      - name: Cache Library
+        uses: actions/cache@v3
+        with:
+          path: Library
+          key: Library-iOS
+          restore-keys: |
+            Library-
+
+      - name: Build iOS Xcode Project
+        uses: game-ci/unity-builder@v2
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          targetPlatform: iOS
+          buildName: Fusionverse
+          buildMethod: UnityEditor.BuildPlayerWindow.DefaultBuildMethods.BuildPlayer
+
+      - name: Upload iOS Artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: Fusionverse-iOS
+          path: build/iOS

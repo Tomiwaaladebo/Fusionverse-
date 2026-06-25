@@ -1,0 +1,14 @@
+{
+  "elements": [
+    { "id": "fire", "name": "Fire", "tier": 0 },
+    { "id": "water", "name": "Water", "tier": 0 },
+    { "id": "earth", "name": "Earth", "tier": 0 },
+    { "id": "air", "name": "Air", "tier": 0 },
+    { "id": "steam", "name": "Steam", "tier": 1 },
+    { "id": "lava", "name": "Lava", "tier": 1 },
+    { "id": "explosion", "name": "Explosion", "tier": 1 },
+    { "id": "mud", "name": "Mud", "tier": 1 },
+    { "id": "rain", "name": "Rain", "tier": 1 },
+    { "id": "dust_storm", "name": "Dust Storm", "tier": 1 }
+  ]
+}

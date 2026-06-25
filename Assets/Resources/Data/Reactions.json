@@ -1,0 +1,10 @@
+{
+  "reactions": [
+    { "inputA": "fire", "inputB": "water", "result": "steam", "xpReward": 50, "coinReward": 100 },
+    { "inputA": "fire", "inputB": "earth", "result": "lava", "xpReward": 50, "coinReward": 100 },
+    { "inputA": "fire", "inputB": "air", "result": "explosion", "xpReward": 50, "coinReward": 100 },
+    { "inputA": "water", "inputB": "earth", "result": "mud", "xpReward": 50, "coinReward": 100 },
+    { "inputA": "water", "inputB": "air", "result": "rain", "xpReward": 50, "coinReward": 100 },
+    { "inputA": "earth", "inputB": "air", "result": "dust_storm", "xpReward": 50, "coinReward": 100 }
+  ]
+}

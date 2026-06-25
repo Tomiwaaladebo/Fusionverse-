@@ -1,0 +1,14 @@
+{
+  "levelId": 1,
+  "boardConfig": {
+    "width": 7,
+    "height": 7,
+    "pattern": "square"
+  },
+  "objectiveType": "collect",
+  "objectiveTarget": "fire",
+  "objectiveAmount": 15,
+  "moveLimit": 20,
+  "difficultyTier": "tutorial",
+  "availableElements": ["fire", "water", "earth", "air"]
+}
